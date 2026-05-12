@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Studio – Wedding Photography & Cinematography | Jaipur</title>
+<meta name="description" content="Raj Studio – Premium wedding photography and cinematography in Jaipur, Rajasthan. Capturing emotions, creating memories. Contact Girdhari Lal Sharma at +91 9829285689.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dark: #a07830;
+  --black: #0a0a0a;
+  --black-soft: #111111;
+  --charcoal: #1a1a1a;
+  --white: #f8f4ef;
+  --white-pure: #ffffff;
+  --gray: #888;
+  --gray-light: #ccc;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Josefin Sans', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --shadow-gold: 0 0 30px rgba(201,168,76,0.15);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.12s ease;
+}
+.cursor.expand { width: 20px; height: 20px; background: rgba(201,168,76,0.3); }
+
+/* ─── LOADER ─── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 10000;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 24px;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem,5vw,3.5rem);
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  animation: pulse 1.5s ease infinite;
+}
+.loader-bar {
+  width: 200px; height: 1px;
+  background: var(--charcoal);
+  position: relative; overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loadBar 1.5s ease infinite;
+}
+@keyframes loadBar { to { left: 200%; } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: var(--transition);
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  padding: 14px 5%;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  display: flex; flex-direction: column; line-height: 1;
+}
+.nav-logo span {
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: var(--gray);
+  font-weight: 300;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-light);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 26px; height: 1px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+.mobile-menu {
+  position: fixed; inset: 0;
+  background: rgba(10,10,10,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2rem;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem,5vw,2.5rem);
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.close-btn {
+  position: absolute; top: 24px; right: 5%;
+  font-size: 1.5rem; color: var(--gold);
+  cursor: pointer; background: none; border: none;
+}
+
+/* ─── HERO ─── */
+#hero {
+  position: relative;
+  height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-video-bg {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+.hero-video-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.35);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10,10,10,0.7) 0%,
+    rgba(10,10,10,0.3) 50%,
+    rgba(10,10,10,0.7) 100%
+  );
+  z-index: 1;
+}
+.hero-overlay-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, var(--black), transparent);
+  z-index: 2;
+}
+.hero-content {
+  position: relative; z-index: 3;
+  text-align: center;
+  padding: 0 5%;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  color: rgba(248,244,239,0.8);
+  margin-bottom: 3rem;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.1s forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.4s forwards;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(201,168,76,0.3);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  border: 1px solid rgba(248,244,239,0.4);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  animation: fadeUp 1s ease 2s forwards;
+  opacity: 0;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION COMMONS ─── */
+section { padding: clamp(60px,10vw,120px) 5%; }
+.section-header { text-align: center; margin-bottom: clamp(3rem,6vw,6rem); }
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem,4vw,3.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--white);
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-line {
+  width: 60px; height: 1px;
+  background: var(--gold);
+  margin: 1.5rem auto;
+}
+.section-sub {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--gray);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── GOLD DIVIDER ─── */
+.gold-divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 0;
+  opacity: 0.3;
+}
+
+/* ─── ABOUT ─── */
+#about { background: var(--black-soft); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img-main {
+  width: 100%; aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+}
+.about-img-accent {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  bottom: -2.5rem;
+  right: -2.5rem;
+  border: 4px solid var(--black-soft);
+  box-shadow: var(--shadow-gold);
+}
+.about-frame {
+  position: absolute;
+  top: -1rem; left: -1rem;
+  right: 3rem; bottom: 3rem;
+  border: 1px solid rgba(201,168,76,0.2);
+  pointer-events: none;
+}
+.about-text { padding-right: 1rem; }
+.about-text .section-eyebrow { text-align: left; }
+.about-text .section-title { text-align: left; }
+.about-text .section-line { margin: 1.5rem 0; }
+.about-desc {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: rgba(248,244,239,0.75);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+.about-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1.5rem; margin-top: 2.5rem;
+}
+.stat-box {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border: 1px solid rgba(201,168,76,0.15);
+  background: rgba(201,168,76,0.03);
+  transition: var(--transition);
+}
+.stat-box:hover {
+  border-color: rgba(201,168,76,0.4);
+  background: rgba(201,168,76,0.06);
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* ─── COUNTERS ─── */
+.counter { font-family: var(--font-display); font-size: 2.2rem; color: var(--gold); }
+
+/* ─── SERVICES ─── */
+#services { background: var(--black); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5px;
+  max-width: 1300px;
+  margin: 0 auto;
+  background: rgba(201,168,76,0.08);
+}
+.service-card {
+  background: var(--black);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { transform: translateY(-4px); background: #111; }
+.service-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+  display: block;
+  filter: grayscale(0.3);
+  transition: transform 0.3s;
+}
+.service-card:hover .service-icon { transform: scale(1.1); }
+.service-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+.service-desc {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+.service-num {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  color: rgba(201,168,76,0.06);
+  line-height: 1;
+  font-weight: 700;
+  transition: color 0.4s;
+}
+.service-card:hover .service-num { color: rgba(201,168,76,0.12); }
+
+/* ─── PORTFOLIO ─── */
+#portfolio { background: var(--black-soft); }
+.portfolio-filters {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.filter-btn {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gray);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+.portfolio-grid {
+  columns: 3 280px;
+  column-gap: 12px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.portfolio-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.portfolio-item img {
+  width: 100%; display: block;
+  transition: transform 0.6s ease;
+  filter: brightness(0.85);
+}
+.portfolio-item:hover img { transform: scale(1.05); filter: brightness(0.6); }
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: rgba(201,168,76,0.15);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s;
+  gap: 0.5rem;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.portfolio-overlay-icon { font-size: 2rem; color: var(--white); }
+.portfolio-overlay-label {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.portfolio-tag {
+  position: absolute; bottom: 12px; left: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(10,10,10,0.8);
+  padding: 4px 10px;
+}
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 5000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img {
+  max-width: 90vw; max-height: 85vh;
+  object-fit: contain;
+  box-shadow: 0 0 60px rgba(0,0,0,0.8);
+}
+.lightbox-close {
+  position: absolute; top: 1.5rem; right: 2rem;
+  font-size: 2rem; color: var(--gold);
+  cursor: pointer; background: none; border: none;
+  line-height: 1;
+}
+.lightbox-prev, .lightbox-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 2rem; color: var(--gold);
+  cursor: pointer; background: none; border: none;
+  padding: 1rem;
+}
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+/* ─── VIDEO SHOWCASE ─── */
+#videos { background: var(--black); }
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.video-card {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  cursor: pointer;
+}
+.video-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s, filter 0.4s;
+  filter: brightness(0.6);
+}
+.video-card:hover img { transform: scale(1.05); filter: brightness(0.4); }
+.video-play {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem;
+}
+.play-btn {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+  background: rgba(201,168,76,0.1);
+}
+.play-btn::after {
+  content: '▶';
+  color: var(--gold);
+  font-size: 1.2rem;
+  margin-left: 4px;
+}
+.video-card:hover .play-btn {
+  background: var(--gold);
+  transform: scale(1.1);
+}
+.video-card:hover .play-btn::after { color: var(--black); }
+.video-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--white);
+  text-align: center;
+  padding: 0 1rem;
+}
+.video-tag {
+  position: absolute; top: 1rem; right: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(10,10,10,0.8);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 4px 10px;
+}
+
+/* ─── WHY CHOOSE US ─── */
+#why { background: var(--black-soft); position: relative; overflow: hidden; }
+#why::before {
+  content: 'RS';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(15rem, 30vw, 25rem);
+  color: rgba(201,168,76,0.025);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.why-card {
+  padding: 2.5rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(201,168,76,0.1);
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.why-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.5s ease;
+}
+.why-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-6px); }
+.why-card:hover::after { width: 100%; }
+.why-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.why-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+.why-desc {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { background: var(--black); }
+.testimonials-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 2.5rem;
+  position: relative;
+  transition: var(--transition);
+}
+.testimonial-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  box-shadow: var(--shadow-gold);
+}
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute; top: 1rem; left: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: rgba(201,168,76,0.1);
+  line-height: 1;
+}
+.stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  display: block;
+}
+.testimonial-text {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: rgba(248,244,239,0.8);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 1rem;
+}
+.author-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(201,168,76,0.3);
+  background: var(--charcoal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gold);
+  overflow: hidden;
+}
+.author-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--white);
+  display: block;
+}
+.author-event {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: block;
+}
+
+/* ─── PRICING ─── */
+#pricing { background: var(--black-soft); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.pricing-card {
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 3rem 2rem;
+  position: relative;
+  transition: var(--transition);
+  background: rgba(255,255,255,0.01);
+  text-align: center;
+}
+.pricing-card.featured {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.04);
+}
+.pricing-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute; top: -1px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  padding: 5px 16px;
+}
+.pricing-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+.pricing-tier {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1rem;
+}
+.pricing-name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.pricing-price {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+.pricing-price span {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+.pricing-sub {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-bottom: 2rem;
+}
+.pricing-list {
+  list-style: none;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+.pricing-list li {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: rgba(248,244,239,0.8);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.07);
+  display: flex; gap: 0.7rem; align-items: flex-start;
+}
+.pricing-list li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.6rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* ─── FAQ ─── */
+#faq { background: var(--black); }
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.faq-q {
+  width: 100%;
+  padding: 1.5rem 0;
+  background: none; border: none;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+  gap: 1rem;
+}
+.faq-q-text {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--white);
+  text-align: left;
+  transition: color 0.3s;
+}
+.faq-q:hover .faq-q-text { color: var(--gold); }
+.faq-icon {
+  color: var(--gold);
+  font-size: 1.2rem;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s;
+}
+.faq-item.open .faq-a { max-height: 200px; }
+.faq-a-text {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--gray);
+  line-height: 1.9;
+  padding-bottom: 1.5rem;
+}
+
+/* ─── BOOKING ─── */
+#booking { background: var(--black-soft); }
+.booking-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+}
+.booking-info { padding-top: 1rem; }
+.booking-info-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.booking-info-desc {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+.booking-contact-list { list-style: none; }
+.booking-contact-list li {
+  display: flex; gap: 1rem; align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.07);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--gray-light);
+}
+.booking-contact-list li .icon { color: var(--gold); font-size: 1rem; }
+.form-group { margin-bottom: 1.3rem; }
+.form-group label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.15);
+  color: var(--white);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.3s;
+  appearance: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.03);
+}
+.form-group select option { background: var(--charcoal); color: var(--white); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.form-submit:hover { background: var(--gold-light); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+.form-success {
+  text-align: center;
+  padding: 3rem;
+  display: none;
+}
+.form-success.show { display: block; }
+.form-success-icon { font-size: 3rem; color: var(--gold); display: block; margin-bottom: 1rem; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--black); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.contact-info {}
+.contact-details { margin-top: 2rem; }
+.contact-detail {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+.contact-detail-icon {
+  font-size: 1.3rem; color: var(--gold);
+  margin-top: 2px; flex-shrink: 0;
+}
+.contact-detail-text {}
+.contact-detail-label {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block; margin-bottom: 0.2rem;
+}
+.contact-detail-val {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--white);
+  line-height: 1.6;
+}
+.contact-map {
+  border: 1px solid rgba(201,168,76,0.15);
+  overflow: hidden;
+  height: 380px;
+}
+.contact-map iframe {
+  width: 100%; height: 100%;
+  filter: grayscale(0.8) contrast(1.1);
+  border: none;
+}
+.social-links {
+  display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;
+}
+.social-link {
+  width: 44px; height: 44px;
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+.social-link:hover {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+/* ─── INSTAGRAM STRIP ─── */
+#instagram { background: var(--black-soft); padding: 4rem 0; overflow: hidden; }
+.instagram-header { text-align: center; margin-bottom: 2.5rem; padding: 0 5%; }
+.instagram-strip {
+  display: flex; gap: 8px;
+  animation: scrollStrip 30s linear infinite;
+  width: max-content;
+}
+.instagram-strip:hover { animation-play-state: paused; }
+.insta-item {
+  width: 200px; height: 200px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.insta-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+  filter: brightness(0.8);
+}
+.insta-item:hover img { transform: scale(1.05); filter: brightness(0.5); }
+.insta-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+  font-size: 1.5rem; color: var(--white);
+}
+.insta-item:hover .insta-overlay { opacity: 1; }
+@keyframes scrollStrip { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #050505;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 4rem 5% 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand .nav-logo { font-size: 2rem; margin-bottom: 1rem; display: inline-block; }
+.footer-desc {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.footer-col-title {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.7rem; }
+.footer-links a {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(201,168,76,0.06);
+  padding-top: 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+}
+.footer-copy a { color: var(--gold); text-decoration: none; }
+
+/* ─── FLOATING BUTTONS ─── */
+.float-btns {
+  position: fixed;
+  bottom: 2rem; right: 1.5rem;
+  z-index: 900;
+  display: flex; flex-direction: column; gap: 0.8rem;
+  align-items: flex-end;
+}
+.float-btn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.float-wa {
+  background: #25D366;
+  color: #fff;
+}
+.float-call {
+  background: var(--gold);
+  color: var(--black);
+}
+.float-btn:hover { transform: scale(1.1); }
+
+/* ─── BACK TO TOP ─── */
+.back-top {
+  position: fixed; bottom: 2rem; left: 1.5rem;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(201,168,76,0.3);
+  background: rgba(10,10,10,0.8);
+  color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1.1rem;
+  z-index: 900;
+  opacity: 0; visibility: hidden;
+  backdrop-filter: blur(10px);
+}
+.back-top.show { opacity: 1; visibility: visible; }
+.back-top:hover { background: var(--gold); color: var(--black); }
+
+/* ─── CINEMATIC BANNER ─── */
+.cine-banner {
+  background: linear-gradient(135deg, var(--charcoal), var(--black));
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 4rem 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cine-banner::before, .cine-banner::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.1), transparent);
+}
+.cine-banner::before { top: -100px; left: -100px; }
+.cine-banner::after { bottom: -100px; right: -100px; }
+.cine-banner-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem,4vw,3rem);
+  font-style: italic;
+  color: var(--gold);
+  position: relative; z-index: 1;
+}
+.cine-banner-sub {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 1rem;
+  position: relative; z-index: 1;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-img-accent { right: -1rem; bottom: -1rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .portfolio-grid { columns: 2 160px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .booking-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .about-stats { grid-template-columns: repeat(3,1fr); }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .portfolio-grid { columns: 1; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── GRAIN OVERLAY ─── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.4;
+}
+
+/* Image placeholder colors for unsplash-style images */
+.img-placeholder {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  width: 100%; display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo">Raj Studio</div>
+  <div class="loader-bar"></div>
+  <p style="font-family:var(--font-sans);font-size:0.6rem;letter-spacing:0.3em;color:var(--gray);text-transform:uppercase">Preparing Your Experience</p>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">×</button>
+  <button class="lightbox-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lightbox-next" id="lbNext">›</button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    Raj Studio
+    <span>Wedding Photography · Jaipur</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#videos">Films</a></li>
+    <li><a href="#pricing">Packages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">×</button>
+  <a href="#about" class="mm-link">About</a>
+  <a href="#services" class="mm-link">Services</a>
+  <a href="#portfolio" class="mm-link">Portfolio</a>
+  <a href="#videos" class="mm-link">Films</a>
+  <a href="#pricing" class="mm-link">Packages</a>
+  <a href="#testimonials" class="mm-link">Testimonials</a>
+  <a href="#booking" class="mm-link">Book Now</a>
+  <a href="#contact" class="mm-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-bg">
+    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1920&q=80" alt="Indian Wedding Photography">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-bottom"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Raj Studio · Est. 2005 · Jaipur ✦</p>
+    <h1 class="hero-title">
+      Capturing <em>Emotions,</em><br>Creating Memories
+    </h1>
+    <p class="hero-subtitle">
+      Premium Wedding Photography &amp; Cinematic Storytelling<br>in the Pink City of Jaipur, Rajasthan
+    </p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book Now</a>
+      <a href="#portfolio" class="btn-outline">View Portfolio</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── CINEMATIC STRIP ─── -->
+<div style="background:var(--black);padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;overflow:hidden">
+  <div style="font-family:var(--font-sans);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gray)">Wedding Photography</div>
+  <div style="color:rgba(201,168,76,0.3);font-size:0.8rem">✦</div>
+  <div style="font-family:var(--font-sans);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gray)">Cinematography</div>
+  <div style="color:rgba(201,168,76,0.3);font-size:0.8rem">✦</div>
+  <div style="font-family:var(--font-sans);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gray)">Candid Captures</div>
+  <div style="color:rgba(201,168,76,0.3);font-size:0.8rem">✦</div>
+  <div style="font-family:var(--font-sans);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gray)">Drone Footage</div>
+  <div style="color:rgba(201,168,76,0.3);font-size:0.8rem">✦</div>
+  <div style="font-family:var(--font-sans);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gray)">Pre-Wedding Shoots</div>
+  <div style="color:rgba(201,168,76,0.3);font-size:0.8rem">✦</div>
+  <div style="font-family:var(--font-sans);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gray)">Album Design</div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-img-wrap">
+      <div class="about-frame"></div>
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&q=80" alt="Raj Studio - Girdhari Lal Sharma">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&q=80" alt="Behind the Lens">
+    </div>
+    <div class="about-text">
+      <span class="section-eyebrow">✦ Our Story</span>
+      <h2 class="section-title">Where Every Frame<br>Tells a <em>Love Story</em></h2>
+      <div class="section-line"></div>
+      <p class="about-desc">
+        Raj Studio was founded with a singular vision — to transform fleeting moments into timeless treasures. 
+        Based in the majestic Pink City of Jaipur, we have been the trusted storytellers for over 500 weddings 
+        across Rajasthan and beyond.
+      </p>
+      <p class="about-desc">
+        Under the passionate leadership of <strong style="color:var(--gold)">Girdhari Lal Sharma</strong>, 
+        our team blends artistry with cutting-edge technology. From the grand <em>baraat</em> to the intimate 
+        <em>vidaai</em>, every emotion is framed with cinematic precision and heartfelt care.
+      </p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <span class="counter stat-num" data-target="18">0</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-box">
+          <span class="counter stat-num" data-target="500">0</span>
+          <span class="stat-label">Weddings Shot</span>
+        </div>
+        <div class="stat-box">
+          <span class="counter stat-num" data-target="1200">0</span>
+          <span class="stat-label">Happy Families</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ What We Offer</span>
+    <h2 class="section-title">Our <em>Services</em></h2>
+    <div class="section-line"></div>
+    <p class="section-sub">From the first glance to the last dance — we capture every precious emotion of your special day</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">💍</span>
+      <h3 class="service-name">Wedding Photography</h3>
+      <p class="service-desc">Stunning editorial-style wedding photography capturing every sacred ritual and joyful celebration.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">🎬</span>
+      <h3 class="service-name">Wedding Cinematography</h3>
+      <p class="service-desc">Cinematic wedding films that feel like feature movies — emotion-driven, beautifully graded.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">📸</span>
+      <h3 class="service-name">Candid Photography</h3>
+      <p class="service-desc">Authentic, unposed moments that reveal the true emotions of your celebration.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">🌅</span>
+      <h3 class="service-name">Pre-Wedding Shoots</h3>
+      <p class="service-desc">Romantic couple portraits at Jaipur's most iconic palaces, forts, and scenic locations.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <span class="service-icon">💑</span>
+      <h3 class="service-name">Engagement Shoots</h3>
+      <p class="service-desc">Intimate and elegant sessions celebrating your love before the big day arrives.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <span class="service-icon">🚁</span>
+      <h3 class="service-name">Drone Photography</h3>
+      <p class="service-desc">Breathtaking aerial views of your venue, procession, and landscapes from above.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">07</span>
+      <span class="service-icon">🪔</span>
+      <h3 class="service-name">Traditional Photography</h3>
+      <p class="service-desc">Classic portrait sessions honoring every ritual with dignity and artistic flair.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">08</span>
+      <span class="service-icon">👶</span>
+      <h3 class="service-name">Baby Shoots</h3>
+      <p class="service-desc">Adorable, gentle newborn and baby photography to treasure these precious early moments.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">09</span>
+      <span class="service-icon">🎊</span>
+      <h3 class="service-name">Event Photography</h3>
+      <p class="service-desc">Corporate events, birthdays, mehndi, sangeet — we cover all celebrations beautifully.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">10</span>
+      <span class="service-icon">📖</span>
+      <h3 class="service-name">Album Designing</h3>
+      <p class="service-desc">Luxurious handcrafted albums with premium paper, lay-flat binding, and custom design.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">11</span>
+      <span class="service-icon">🎥</span>
+      <h3 class="service-name">Cinematic Reels</h3>
+      <p class="service-desc">Short-form wedding highlight reels optimized for Instagram and social sharing.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Our Work</span>
+    <h2 class="section-title">The <em>Portfolio</em></h2>
+    <div class="section-line"></div>
+    <p class="section-sub">A glimpse into the stories we've had the privilege to tell</p>
+  </div>
+  <div class="portfolio-filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="wedding">Weddings</button>
+    <button class="filter-btn" data-filter="prewedding">Pre-Wedding</button>
+    <button class="filter-btn" data-filter="candid">Candid</button>
+    <button class="filter-btn" data-filter="cinematic">Cinematic</button>
+    <button class="filter-btn" data-filter="events">Events</button>
+  </div>
+  <div class="portfolio-grid" id="portfolioGrid">
+    <div class="portfolio-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="Wedding">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Wedding</span>
+    </div>
+    <div class="portfolio-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Pre-Wedding">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Pre-Wedding</span>
+    </div>
+    <div class="portfolio-item" data-cat="candid" data-src="https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?w=600&q=80" alt="Candid">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Candid</span>
+    </div>
+    <div class="portfolio-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=600&q=80" alt="Bridal">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Wedding</span>
+    </div>
+    <div class="portfolio-item" data-cat="events" data-src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600&q=80" alt="Events">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Events</span>
+    </div>
+    <div class="portfolio-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="Couple">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Pre-Wedding</span>
+    </div>
+    <div class="portfolio-item" data-cat="cinematic" data-src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt="Cinematic">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Cinematic</span>
+    </div>
+    <div class="portfolio-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&q=80">
+      <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=600&q=80" alt="Portrait">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Wedding</span>
+    </div>
+    <div class="portfolio-item" data-cat="candid" data-src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80" alt="Candid">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Candid</span>
+    </div>
+    <div class="portfolio-item" data-cat="events" data-src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Sangeet">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Events</span>
+    </div>
+    <div class="portfolio-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1526492183050-2fc36958b8f5?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1526492183050-2fc36958b8f5?w=600&q=80" alt="Fort Shoot">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Pre-Wedding</span>
+    </div>
+    <div class="portfolio-item" data-cat="cinematic" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200&q=80">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt="Drone">
+      <div class="portfolio-overlay"><span class="portfolio-overlay-icon">🔍</span><span class="portfolio-overlay-label">View</span></div>
+      <span class="portfolio-tag">Cinematic</span>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CINEMATIC VIDEO SHOWCASE -->
+<section id="videos">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Cinematic Films</span>
+    <h2 class="section-title">Stories That <em>Move</em> You</h2>
+    <div class="section-line"></div>
+    <p class="section-sub">Watch how we weave emotions into unforgettable wedding films</p>
+  </div>
+  <div class="videos-grid reveal">
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/embed/fV6pRSFIAR4')">
+      <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80" alt="Wedding Film">
+      <span class="video-tag">Wedding Film</span>
+      <div class="video-play">
+        <div class="play-btn"></div>
+        <div class="video-title">Priya &amp; Arjun — A Royal Jaipur Wedding</div>
+      </div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/embed/fV6pRSFIAR4')">
+      <img src="https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=800&q=80" alt="Pre-Wedding Film">
+      <span class="video-tag">Pre-Wedding</span>
+      <div class="video-play">
+        <div class="play-btn"></div>
+        <div class="video-title">Kavya &amp; Rohit — Amber Fort Love Story</div>
+      </div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/embed/fV6pRSFIAR4')">
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80" alt="Reel">
+      <span class="video-tag">Cinematic Reel</span>
+      <div class="video-play">
+        <div class="play-btn"></div>
+        <div class="video-title">Meera &amp; Vikas — A Dreamy Haveeli Wedding</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div id="videoModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:6000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem">
+  <button onclick="closeVideo()" style="position:absolute;top:1.5rem;right:2rem;font-size:2rem;color:var(--gold);background:none;border:none;cursor:pointer">×</button>
+  <iframe id="videoFrame" width="90%" style="max-width:900px;aspect-ratio:16/9;border:none;border-radius:0" src="" allowfullscreen></iframe>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- CINEMATIC BANNER -->
+<div class="cine-banner reveal">
+  <p class="cine-banner-text">"Your love story deserves to be told beautifully."</p>
+  <p class="cine-banner-sub">— Girdhari Lal Sharma, Raj Studio Jaipur</p>
+  <div style="margin-top:2.5rem">
+    <a href="#booking" class="btn-primary" style="margin-right:1rem">Start Your Journey</a>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Our Promise</span>
+    <h2 class="section-title">Why <em>Raj Studio</em>?</h2>
+    <div class="section-line"></div>
+    <p class="section-sub">We go beyond photography — we create art, craft emotion, and build legacies</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <span class="why-icon">🎥</span>
+      <h3 class="why-title">Professional Equipment</h3>
+      <p class="why-desc">We shoot with Sony & Canon cinema cameras, L-series lenses, DJI drones, and professional lighting — ensuring every image is extraordinary.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">✨</span>
+      <h3 class="why-title">Creative Storytelling</h3>
+      <p class="why-desc">Each wedding is a unique narrative. Our team crafts a personalized visual story that reflects your love, culture, and personality.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🎞️</span>
+      <h3 class="why-title">Cinematic Editing</h3>
+      <p class="why-desc">Hollywood-grade color grading, sound design, and editing give your wedding film an unparalleled cinematic quality.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💰</span>
+      <h3 class="why-title">Transparent Pricing</h3>
+      <p class="why-desc">Premium quality at honest prices. We offer flexible packages designed to suit every budget without compromising on excellence.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">⏱️</span>
+      <h3 class="why-title">Timely Delivery</h3>
+      <p class="why-desc">Edited photos delivered within 30 days, wedding films within 45 days. Because your memories shouldn't keep you waiting.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">❤️</span>
+      <h3 class="why-title">18+ Years of Trust</h3>
+      <p class="why-desc">With over 500 weddings documented across Rajasthan, our track record speaks for the trust hundreds of families have placed in us.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--black)">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Client Love</span>
+    <h2 class="section-title">What <em>Couples</em> Say</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials-track reveal">
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <p class="testimonial-text">"Raj Studio exceeded every expectation. Girdhari ji and his team captured moments we didn't even realise were happening. Our wedding film makes us cry every time we watch it. Absolutely magical!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#2a1a0a">P</div>
+        <div>
+          <span class="author-name">Priya & Arjun Sharma</span>
+          <span class="author-event">Royal Wedding · City Palace, Jaipur</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <p class="testimonial-text">"From our mehendi to the vidaai, every single emotion was beautifully captured. The candid shots are my absolute favourite. We get compliments on our photos from everyone who sees them!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#0a1a2a">R</div>
+        <div>
+          <span class="author-name">Ritu & Vikram Agarwal</span>
+          <span class="author-event">Destination Wedding · Udaipur</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <p class="testimonial-text">"Professional, creative, and so warm as people. They made us feel completely at ease during our pre-wedding shoot at Amer Fort. The album they designed is truly a luxury heirloom we will cherish forever."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#1a0a1a">S</div>
+        <div>
+          <span class="author-name">Sunita & Rahul Gupta</span>
+          <span class="author-event">Pre-Wedding + Wedding · Jaipur</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Packages</span>
+    <h2 class="section-title">Investment in <em>Memories</em></h2>
+    <div class="section-line"></div>
+    <p class="section-sub">Thoughtfully crafted packages to suit every love story and celebration</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <span class="pricing-tier">Essential</span>
+      <div class="pricing-name">Silver</div>
+      <div class="pricing-price">₹45,000<span>/event</span></div>
+      <p class="pricing-sub">Perfect for intimate ceremonies</p>
+      <ul class="pricing-list">
+        <li>1 Day Wedding Coverage</li>
+        <li>2 Professional Photographers</li>
+        <li>500+ Edited Photos</li>
+        <li>Online Gallery Access</li>
+        <li>USB Drive Delivery</li>
+        <li>Highlight Reel (3 min)</li>
+      </ul>
+      <a href="#booking" class="btn-outline" style="width:100%;text-align:center;display:block">Enquire Now</a>
+    </div>
+    <div class="pricing-card featured">
+      <span class="pricing-tier">Signature</span>
+      <div class="pricing-name">Gold</div>
+      <div class="pricing-price">₹85,000<span>/event</span></div>
+      <p class="pricing-sub">Our most popular choice</p>
+      <ul class="pricing-list">
+        <li>2 Day Coverage (Mehendi + Wedding)</li>
+        <li>3 Photographers + 1 Videographer</li>
+        <li>1000+ Edited Photos</li>
+        <li>Cinematic Wedding Film (10 min)</li>
+        <li>Drone Footage</li>
+        <li>Premium Printed Album</li>
+        <li>Instagram Reels (3 videos)</li>
+      </ul>
+      <a href="#booking" class="btn-primary" style="width:100%;text-align:center;display:block">Enquire Now</a>
+    </div>
+    <div class="pricing-card">
+      <span class="pricing-tier">Elite</span>
+      <div class="pricing-name">Platinum</div>
+      <div class="pricing-price">₹1,50,000<span>/event</span></div>
+      <p class="pricing-sub">The complete luxury experience</p>
+      <ul class="pricing-list">
+        <li>Full 3-Day Coverage</li>
+        <li>4 Photographers + Full Video Crew</li>
+        <li>Unlimited Edited Photos</li>
+        <li>Feature Wedding Film (25+ min)</li>
+        <li>Drone + Behind-the-Scenes Film</li>
+        <li>2 Luxury Coffee Table Albums</li>
+        <li>Pre-Wedding Shoot Included</li>
+        <li>Same-Day Edit Slideshow</li>
+      </ul>
+      <a href="#booking" class="btn-outline" style="width:100%;text-align:center;display:block">Enquire Now</a>
+    </div>
+  </div>
+  <p style="text-align:center;font-family:var(--font-serif);color:var(--gray);font-size:0.85rem;margin-top:2rem;font-style:italic">
+    ✦ All packages are customizable · Pre-wedding shoots available as add-on · Contact us for exact pricing
+  </p>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- INSTAGRAM GALLERY -->
+<section id="instagram" style="padding:0">
+  <div class="instagram-header">
+    <span class="section-eyebrow">✦ @rajstudiojaipur</span>
+    <h2 class="section-title">Follow Us on <em>Instagram</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div style="display:flex;overflow:hidden">
+    <div class="instagram-strip">
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <!-- duplicate for seamless loop -->
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=300&q=70" alt=""><div class="insta-overlay">📸</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--black-soft)">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Questions</span>
+    <h2 class="section-title">Frequently <em>Asked</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item open">
+      <button class="faq-q">
+        <span class="faq-q-text">How far in advance should we book Raj Studio?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p class="faq-a-text">We recommend booking at least 3-6 months in advance, especially for peak wedding season (October–February). For popular dates, bookings can fill up 8-12 months ahead. A small advance secures your date.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span class="faq-q-text">Do you travel outside Jaipur for weddings?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p class="faq-a-text">Absolutely! We cover destinations across Rajasthan including Udaipur, Jodhpur, Bikaner, and beyond. We also take pan-India and international assignments. Travel and accommodation costs are charged separately.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span class="faq-q-text">How long does it take to receive our photos and film?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p class="faq-a-text">Edited photographs are delivered within 30 days. Cinematic wedding films take 45-60 days depending on complexity. Preview galleries are shared within 7 days so you can start sharing highlights immediately!</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span class="faq-q-text">Can we customize our package?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p class="faq-a-text">Yes! All our packages are fully customizable. Whether you need additional coverage hours, extra photographers, drone shots, or a specific type of album, we'll tailor everything to match your vision perfectly.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span class="faq-q-text">What is your payment and cancellation policy?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p class="faq-a-text">We require 25% advance to confirm your booking. The balance is due 7 days before the event. For cancellations, the advance is non-refundable but we offer rescheduling flexibility for genuine emergencies. Please contact us for details.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">
+        <span class="faq-q-text">How many photos will we receive?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p class="faq-a-text">Depending on your package, you receive 500–1500+ professionally edited, high-resolution images. We focus on quality over quantity, ensuring every delivered image is worthy of framing.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- BOOKING FORM -->
+<section id="booking" style="background:var(--black)">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Let's Begin</span>
+    <h2 class="section-title">Book Your <em>Session</em></h2>
+    <div class="section-line"></div>
+    <p class="section-sub">Tell us about your special day and we'll craft the perfect experience for you</p>
+  </div>
+  <div class="booking-wrap reveal">
+    <div class="booking-info">
+      <h3 class="booking-info-title">Get In Touch</h3>
+      <p class="booking-info-desc">Fill out the form and Girdhari Lal Sharma will personally get back to you within 24 hours. We'd love to hear your love story.</p>
+      <ul class="booking-contact-list">
+        <li><span class="icon">📞</span> +91 9829285689</li>
+        <li><span class="icon">📍</span> Mahalan, Jaipur, Rajasthan</li>
+        <li><span class="icon">🕐</span> Mon–Sun · 9 AM – 8 PM</li>
+        <li><span class="icon">💬</span> Quick response on WhatsApp</li>
+      </ul>
+      <div style="margin-top:2rem">
+        <a href="https://wa.me/919829285689" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem">
+          💬 Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div>
+      <div id="bookingForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="fname" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="fphone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Event Type</label>
+          <select id="fevent">
+            <option value="">Select Event Type</option>
+            <option>Wedding Photography</option>
+            <option>Wedding Cinematography</option>
+            <option>Wedding Photography + Film</option>
+            <option>Pre-Wedding Shoot</option>
+            <option>Engagement Shoot</option>
+            <option>Baby Shoot</option>
+            <option>Event Photography</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Event Date</label>
+          <input type="date" id="fdate">
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea id="fmsg" placeholder="Tell us about your wedding — venue, guest count, your vision..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Enquiry ✦</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <span class="form-success-icon">✦</span>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem">Thank You!</h3>
+        <p style="font-family:var(--font-serif);color:var(--gray)">We've received your enquiry. Girdhari ji will personally reach out within 24 hours. Meanwhile, feel free to WhatsApp us!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--black-soft)">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Find Us</span>
+    <h2 class="section-title">Visit <em>Raj Studio</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <p style="font-family:var(--font-serif);font-size:1.05rem;color:var(--gray);line-height:1.9;margin-bottom:2rem">
+        Located in the heart of Mahalan, Jaipur — our studio is a sanctuary of creativity where your wedding memories come to life. Come visit us for a personal consultation.
+      </p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📍</span>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Studio Address</span>
+            <span class="contact-detail-val">Mahalan, Jaipur<br>Rajasthan 302001, India</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">👤</span>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Studio Owner</span>
+            <span class="contact-detail-val">Girdhari Lal Sharma</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📞</span>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Call / WhatsApp</span>
+            <span class="contact-detail-val"><a href="tel:+919829285689" style="color:var(--gold);text-decoration:none">+91 9829285689</a></span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">🕐</span>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Working Hours</span>
+            <span class="contact-detail-val">Monday – Sunday<br>9:00 AM – 8:00 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="Facebook">🌐</a>
+        <a href="https://wa.me/919829285689" class="social-link" title="WhatsApp">💬</a>
+        <a href="https://www.youtube.com" class="social-link" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="contact-map">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.8!2d75.7873!3d26.9124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db40cbadf6aa7%3A0x53c8e1ebca1cef77!2sMahalan%2C%20Jaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1699999999"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">Raj Studio<span>Wedding Photography · Jaipur</span></a>
+      <p class="footer-desc">Creating timeless visual legacies for families across Rajasthan and beyond. Every frame, a memory. Every film, a treasure.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📷</a>
+        <a href="#" class="social-link">🌐</a>
+        <a href="https://wa.me/919829285689" class="social-link">💬</a>
+        <a href="#" class="social-link">▶️</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#videos">Wedding Films</a></li>
+        <li><a href="#pricing">Packages</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Wedding Photography</a></li>
+        <li><a href="#services">Cinematography</a></li>
+        <li><a href="#services">Pre-Wedding Shoot</a></li>
+        <li><a href="#services">Candid Photography</a></li>
+        <li><a href="#services">Drone Photography</a></li>
+        <li><a href="#services">Album Designing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Contact</h4>
+      <ul class="footer-links">
+        <li><a href="tel:+919829285689">+91 9829285689</a></li>
+        <li><a href="#">Mahalan, Jaipur</a></li>
+        <li><a href="#">Rajasthan, India</a></li>
+        <li><a href="https://wa.me/919829285689">WhatsApp Us</a></li>
+        <li><a href="#booking">Send Enquiry</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <a href="#">Raj Studio</a> · Mahalan, Jaipur · All rights reserved · Owner: Girdhari Lal Sharma</p>
+    <p class="footer-copy">Crafted with ❤️ for the Pink City</p>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="float-btns">
+  <a href="https://wa.me/919829285689?text=Hello%20Raj%20Studio!%20I%20would%20like%20to%20enquire%20about%20wedding%20photography." class="float-btn float-wa" title="WhatsApp">💬</a>
+  <a href="tel:+919829285689" class="float-btn float-call" title="Call">📞</a>
+</div>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ─── LOADER ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1800);
+});
+
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  rx += (e.clientX - rx) * 0.12;
+  ry += (e.clientY - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+});
+document.querySelectorAll('a,button,.portfolio-item,.video-card,.service-card,.why-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+});
+function animateRing() {
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// ─── NAVBAR ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// ─── MOBILE MENU ───
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const closeMenu = document.getElementById('closeMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+document.querySelectorAll('.mm-link').forEach(l => {
+  l.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+// ─── SCROLL REVEAL ───
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ─── COUNTERS ───
+function animateCounter(el, target) {
+  let start = 0;
+  const dur = 2000;
+  const step = timestamp => {
+    if(!start) start = timestamp;
+    const prog = Math.min((timestamp - start) / dur, 1);
+    el.textContent = Math.floor(prog * target) + (target >= 100 ? '+' : '+');
+    if(prog < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const target = parseInt(e.target.dataset.target);
+      animateCounter(e.target, target);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+// ─── PORTFOLIO FILTER ───
+const filterBtns = document.querySelectorAll('.filter-btn');
+const portItems = document.querySelectorAll('.portfolio-item');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    portItems.forEach(item => {
+      const match = filter === 'all' || item.dataset.cat === filter;
+      item.style.opacity = match ? '1' : '0.15';
+      item.style.transform = match ? 'scale(1)' : 'scale(0.95)';
+      item.style.transition = 'all 0.4s ease';
+    });
+  });
+});
+
+// ─── LIGHTBOX ───
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+let lbImages = [], lbCurrent = 0;
+portItems.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    lbImages = Array.from(portItems).map(p => p.dataset.src);
+    lbCurrent = i;
+    lbImg.src = lbImages[i];
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+document.getElementById('lbClose').addEventListener('click', closeLb);
+lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLb(); });
+document.getElementById('lbPrev').addEventListener('click', () => {
+  lbCurrent = (lbCurrent - 1 + lbImages.length) % lbImages.length;
+  lbImg.src = lbImages[lbCurrent];
+});
+document.getElementById('lbNext').addEventListener('click', () => {
+  lbCurrent = (lbCurrent + 1) % lbImages.length;
+  lbImg.src = lbImages[lbCurrent];
+});
+document.addEventListener('keydown', e => {
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLb();
+  if(e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+  if(e.key === 'ArrowRight') document.getElementById('lbNext').click();
+});
+function closeLb() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── VIDEO MODAL ───
+function openVideo(url) {
+  const modal = document.getElementById('videoModal');
+  modal.style.display = 'flex';
+  document.getElementById('videoFrame').src = url + '?autoplay=1';
+  document.body.style.overflow = 'hidden';
+}
+function closeVideo() {
+  document.getElementById('videoModal').style.display = 'none';
+  document.getElementById('videoFrame').src = '';
+  document.body.style.overflow = '';
+}
+
+// ─── FAQ ───
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+
+// ─── FORM SUBMIT ───
+function submitForm() {
+  const name = document.getElementById('fname').value;
+  const phone = document.getElementById('fphone').value;
+  if(!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+// ─── SMOOTH PARALLAX HERO ───
+window.addEventListener('scroll', () => {
+  const heroImg = document.querySelector('.hero-video-bg img');
+  if(heroImg) {
+    heroImg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  }
+});
+</script>
+</body>
+                                       </html>
